@@ -1,0 +1,77 @@
+/* Emy Son – styles communs à toutes les pages */
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(../fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(../fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(../fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:500;font-display:swap;src:url(../fonts/dm-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(../fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--noir:#0b0b0c;--nuit:#161618;--ligne:#2a2a2e;--creme:#f3efe7;--gris:#b5b0a6;--orange:#ff5a1f;--orange-fonce:#c2410c;--titre:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--noir);color:var(--creme);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:900;line-height:.95;text-transform:uppercase;margin:0;letter-spacing:.01em}
+h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+p{margin:0}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:background .2s,color .2s}
+.btn-o{background:var(--orange);color:var(--noir)}.btn-o:hover{background:var(--creme)}
+.btn-l{border-color:currentColor}.btn-l:hover{background:var(--creme);color:var(--noir)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:20;background:rgb(11 11 12/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.logo{font-family:var(--titre);font-weight:900;font-size:30px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{color:var(--orange)}
+.nav{display:flex;gap:28px;font-weight:500}
+.nav a{text-decoration:none;padding:10px 0}.nav a:hover{color:var(--orange)}
+.top .btn{min-height:44px;padding:0 20px}
+.menu{display:none}
+@media(max-width:860px){.nav,.top .btn-o{display:none}.menu{display:block}}
+.menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 16px;border:1px solid var(--ligne);border-radius:999px;display:flex;align-items:center;font-weight:700}
+.menu summary::-webkit-details-marker{display:none}
+.menu nav{position:absolute;right:16px;top:70px;background:var(--nuit);border:1px solid var(--ligne);border-radius:16px;padding:12px;display:grid;min-width:220px}
+.menu nav a{padding:12px;text-decoration:none;font-weight:500}
+
+/* Barre mobile */
+.barre{display:none}
+@media(max-width:700px){.barre{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgb(11 11 12/.96);border-top:1px solid var(--ligne)}.barre .btn{justify-content:center;padding:0 12px;min-height:48px}body{padding-bottom:76px}}
+
+/* Pied de page */
+.pied{padding-block:56px 32px;color:var(--gris);font-size:15px}
+.pied-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;padding-bottom:32px;border-bottom:1px solid var(--ligne)}
+.pied h3{font-family:"DM Sans",sans-serif;font-size:15px;text-transform:none;font-weight:700;color:var(--creme);margin-bottom:10px;line-height:1.4}
+.pied ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pied a{text-decoration:none}.pied a:hover{color:var(--orange)}
+.pied .bas{padding-top:24px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* Animations (désactivées si l'utilisateur préfère réduire les mouvements) */
+@keyframes monte{from{opacity:0;transform:translateY(28px)}}
+@keyframes rv{from{opacity:0;transform:translateY(48px)}}
+@keyframes zoomlent{from{transform:scale(1.08)}}
+@keyframes eq{0%,100%{transform:scaleY(var(--a))}50%{transform:scaleY(var(--b))}}
+@keyframes pin{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}70%{transform:translate(-50%,-50%) scale(1.15)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.onde{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:flex-end;gap:0;padding-inline:clamp(16px,4vw,40px);pointer-events:none;z-index:0;opacity:.7}
+.onde i{flex:1;height:100%;background:linear-gradient(var(--orange),var(--orange)) center bottom/3px 100% no-repeat;transform-origin:bottom;transform:scaleY(var(--a))}
+@media(max-width:700px){.onde{height:40px}.onde i:nth-child(n+61){display:none}}
+@media(prefers-reduced-motion:no-preference){
+  .entree>*{animation:monte .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 150ms)}
+  .onde i{animation:eq var(--d,1.4s) ease-in-out infinite;animation-delay:var(--t,0s)}
+  @supports(animation-timeline:view()){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 5% entry 45%}
+  }
+  .anim .pt{opacity:0}
+  .anim.vu .pt{animation:pin .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--dl,0ms)}
+}
+
+/* Projecteur discret en haut des pages intérieures */
+@property --px{syntax:"<percentage>";inherits:true;initial-value:70%}
+@property --py{syntax:"<percentage>";inherits:true;initial-value:30%}
+.tete{position:relative;overflow:clip;isolation:isolate}
+.tete .projecteur{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle min(40vw,520px) at var(--px) var(--py),rgb(255 120 50/.18),rgb(255 90 31/.07) 45%,transparent 72%);transition:--px .6s cubic-bezier(.2,.7,.2,1),--py .6s cubic-bezier(.2,.7,.2,1)}
+.tete .projecteur.libre{animation:balayage-doux 12s ease-in-out infinite alternate}
+@keyframes balayage-doux{0%{--px:75%;--py:25%}50%{--px:45%;--py:55%}100%{--px:85%;--py:60%}}
+@media(prefers-reduced-motion:reduce){.tete .projecteur{display:none}}
