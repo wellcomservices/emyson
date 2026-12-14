@@ -75,3 +75,19 @@ img{display:block;max-width:100%;height:auto}
 .tete .projecteur.libre{animation:balayage-doux 12s ease-in-out infinite alternate}
 @keyframes balayage-doux{0%{--px:75%;--py:25%}50%{--px:45%;--py:55%}100%{--px:85%;--py:60%}}
 @media(prefers-reduced-motion:reduce){.tete .projecteur{display:none}}
+
+/* Bandeau « Site créé par Wellcom » */
+.wc-credit{box-sizing:border-box;width:100%;flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;margin:18px 0 6px;padding:14px 18px;border-radius:12px;background:linear-gradient(100deg,#09065e,#4f0a80);color:#fff;font-size:15px;line-height:1.4;text-decoration:none;position:relative;overflow:hidden}
+.wc-credit b{color:#f6916f;font-weight:600;white-space:nowrap}
+.wc-credit::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(-100%)}
+.wc-w{width:46px;height:auto;flex:none;filter:drop-shadow(0 0 1px rgba(255,255,255,.85)) drop-shadow(0 0 .5px rgba(255,255,255,.85));transform-origin:50% 80%}
+.wc-fl{display:inline-block;transition:transform .25s}
+.wc-credit:hover .wc-fl,.wc-credit:focus-visible .wc-fl{transform:translateX(5px)}
+.wc-credit:focus-visible{outline:3px solid #f6916f;outline-offset:3px}
+.wc-credit.wc-vu .wc-w{animation:wc-salut 1.1s ease-out .2s 1}
+.wc-credit.wc-vu::after{animation:wc-reflet 1.4s ease-out .5s 1}
+.wc-credit:hover .wc-w{animation:wc-salut .9s ease-out 1}
+@keyframes wc-salut{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(-12deg) translateY(-4px)}50%{transform:rotate(9deg) translateY(-2px)}75%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+@keyframes wc-reflet{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.wc-credit *,.wc-credit::after{animation:none!important;transition:none!important}}
+.pied .wc-credit,.pied .wc-credit:hover{color:#fff}

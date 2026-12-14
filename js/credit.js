@@ -1,0 +1,1 @@
+(function(){var c=document.querySelector('.wc-credit');if(!c||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){c.classList.add('wc-vu');o.disconnect();}},{threshold:.6});o.observe(c);})();
