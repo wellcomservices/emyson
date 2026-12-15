@@ -82,6 +82,11 @@ fieldset legend{margin-bottom:10px;width:100%}
 .coord p{color:#ddd8ce}
 .coord address{font-style:normal;background:var(--nuit);border:1px solid var(--ligne);border-radius:16px;padding:22px 24px;line-height:1.8;color:#ddd8ce;margin:10px 0 20px}
 .form button{width:100%;max-width:340px;font:inherit;font-weight:700;border:0;cursor:pointer}
+.form button[aria-busy=true]{opacity:.7;cursor:progress}
+.statut{color:var(--gris);font-size:15px;min-height:1.4em}
+.envoye{background:var(--nuit);border:1px solid var(--orange);border-radius:18px;padding:28px 26px}
+.envoye h3{font-family:"Big Shoulders Display",sans-serif;font-size:clamp(26px,4vw,34px);margin:0 0 10px;color:var(--creme)}
+.envoye p{margin:0;color:#ddd8ce}.envoye a{color:var(--orange)}
 </style>
 </head>
 <body>
@@ -185,7 +190,12 @@ fieldset legend{margin-bottom:10px;width:100%}
         <p><label for="f-msg">Votre projet <span aria-hidden="true">*</span></label><textarea id="f-msg" name="Message" rows="6" required placeholder="Ce qu'il faut sonoriser (discours, musique, soirée dansante, groupe…) ou le matériel que vous voulez louer."></textarea></p>
         <p class="rgpd">Vos informations servent uniquement à répondre à votre demande de devis. Elles sont transmises par e-mail via le service FormSubmit. Pour en savoir plus et exercer vos droits, voir la <a href="confidentialite.html">politique de confidentialité</a>.</p>
         <p><button class="btn btn-o" type="submit">Envoyer ma demande</button></p>
+        <p class="statut" role="status" aria-live="polite"></p>
       </form>
+      <div class="envoye" id="envoye" hidden tabindex="-1">
+        <h3>Merci, votre demande est envoyée&nbsp;!</h3>
+        <p>Nicolas vous répond rapidement, en général sous 24&nbsp;h. Pour une date proche, vous pouvez aussi l'appeler au <a href="tel:+33616412606">06&nbsp;16&nbsp;41&nbsp;26&nbsp;06</a>.</p>
+      </div>
     </div>
     <aside class="coord">
       <h2 class="rv">Nos coordonnées</h2>
@@ -283,6 +293,27 @@ const t=document.getElementById('f-type'),z=document.querySelectorAll('.si-locat
 const maj=()=>z.forEach(e=>e.hidden=t.value!=='Location de matériel seule');
 if(new URLSearchParams(location.search).get('demande')==='location'){t.value='Location de matériel seule'}
 t.addEventListener('change',maj);maj();
+}
+</script>
+<script>
+{
+const f=document.querySelector('form.form'),b=f.querySelector('button[type=submit]'),st=f.querySelector('.statut'),ok=document.getElementById('envoye');
+let natif=false;
+f.addEventListener('submit',async e=>{
+  if(natif)return;
+  e.preventDefault();
+  if(f._honey&&f._honey.value){f.hidden=true;ok.hidden=false;return}
+  b.setAttribute('aria-busy','true');b.disabled=true;const lib=b.textContent;b.textContent='Envoi en cours…';st.textContent='';
+  const ctl=new AbortController(),minuteur=setTimeout(()=>ctl.abort(),12000);
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/contact@emyson.fr',{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f),signal:ctl.signal});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&(j.success===true||j.success==='true')){f.hidden=true;ok.hidden=false;ok.focus();ok.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
+    throw new Error(j.message||'refus');
+  }catch(err){
+    natif=true;f.submit();
+  }finally{clearTimeout(minuteur);if(!natif){b.disabled=false;b.removeAttribute('aria-busy');b.textContent=lib}}
+});
 }
 </script>
 <script src="js/projecteur.js" defer></script>
