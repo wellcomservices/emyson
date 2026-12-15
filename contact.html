@@ -298,9 +298,7 @@ t.addEventListener('change',maj);maj();
 <script>
 {
 const f=document.querySelector('form.form'),b=f.querySelector('button[type=submit]'),st=f.querySelector('.statut'),ok=document.getElementById('envoye');
-let natif=false;
 f.addEventListener('submit',async e=>{
-  if(natif)return;
   e.preventDefault();
   if(f._honey&&f._honey.value){f.hidden=true;ok.hidden=false;return}
   b.setAttribute('aria-busy','true');b.disabled=true;const lib=b.textContent;b.textContent='Envoi en cours…';st.textContent='';
@@ -311,8 +309,12 @@ f.addEventListener('submit',async e=>{
     if(r.ok&&(j.success===true||j.success==='true')){f.hidden=true;ok.hidden=false;ok.focus();ok.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});return}
     throw new Error(j.message||'refus');
   }catch(err){
-    natif=true;f.submit();
-  }finally{clearTimeout(minuteur);if(!natif){b.disabled=false;b.removeAttribute('aria-busy');b.textContent=lib}}
+    const lignes=[];for(const[k,v]of new FormData(f)){if(!k.startsWith('_')&&String(v).trim())lignes.push(k+' : '+v)}
+    const lien='mailto:contact@emyson.fr?subject='+encodeURIComponent('Demande de devis – site Emy Son')+'&body='+encodeURIComponent(lignes.join('\n'));
+    st.innerHTML='';const m=document.createElement('span');m.textContent="L'envoi n'a pas abouti. Votre demande n'est pas perdue : ";
+    const a=document.createElement('a');a.href=lien;a.textContent='envoyez-la par e-mail en un clic';a.style.color='var(--orange)';
+    m.append(a,document.createTextNode(' (tout est déjà rempli), ou appelez le 06 16 41 26 06.'));st.append(m);
+  }finally{clearTimeout(minuteur);b.disabled=false;b.removeAttribute('aria-busy');b.textContent=lib}
 });
 }
 </script>
