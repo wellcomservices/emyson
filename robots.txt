@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.emyson.fr/sitemap.xml
+Sitemap: https://emyson.fr/sitemap.xml
